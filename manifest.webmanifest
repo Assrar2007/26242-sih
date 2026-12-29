@@ -1,0 +1,17 @@
+{
+  "name": "Kaushal Setu — RPL assessment demo",
+  "short_name": "Kaushal Setu",
+  "description": "Offline-ready, assessor-led RPL assessment prototype.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f2",
+  "theme_color": "#123a34",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

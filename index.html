@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123a34">
+    <meta name="description" content="An offline-ready, assessor-led RPL assessment prototype for SIH problem 26242.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Kaushal Setu — RPL assessment demo</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" aria-label="Kaushal Setu home">
+          <span class="brand-mark" aria-hidden="true">ks</span>
+          <span><strong>kaushal setu</strong><small>RPL field assessment</small></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav">
+          <a href="#dashboard" data-route="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
+          <a href="#intake" data-route="intake"><span class="nav-icon" aria-hidden="true">＋</span>Worker intake</a>
+          <a href="#mapping" data-route="mapping"><span class="nav-icon" aria-hidden="true">⌕</span>Pack matching</a>
+          <a href="#assessment" data-route="assessment"><span class="nav-icon" aria-hidden="true">✓</span>Practical assessment</a>
+          <a href="#review" data-route="review"><span class="nav-icon" aria-hidden="true">▤</span>Assessor review</a>
+          <a href="#sync" data-route="sync"><span class="nav-icon" aria-hidden="true">↻</span>Offline & sync</a>
+          <a href="#quality" data-route="quality"><span class="nav-icon" aria-hidden="true">◎</span>Scoring quality</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-note">
+            <span class="privacy-icon" aria-hidden="true">◉</span>
+            <div><strong>Your data stays here</strong><p>This demo saves to this browser only. Nothing is sent to a server.</p></div>
+          </div>
+          <div class="profile-chip">
+            <span class="avatar">D</span>
+            <span><strong>Demo workspace</strong><small>Assessor view · not authenticated</small></span>
+            <span class="demo-dot" aria-label="Demo mode"></span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Field workspace</span><span aria-hidden="true">/</span><strong id="page-label">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="prototype-badge"><span class="status-dot"></span>PROTOTYPE</span>
+            <span class="connection-pill" id="connection-status"><span class="status-dot"></span><span>Checking connection</span></span>
+          </div>
+        </header>
+        <main id="app" tabindex="-1" aria-live="polite"></main>
+        <footer class="page-footer">
+          <span>SIH 26242 · RPL assessment prototype</span>
+          <span>Illustrative demo only · Not an official certification platform</span>
+        </footer>
+      </div>
+    </div>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
