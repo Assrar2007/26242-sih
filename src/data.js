@@ -1,12 +1,18 @@
+// Reference fixtures for the prototype.
+// EVERYTHING in this file is synthetic and illustrative. None of these packs,
+// levels, units, criteria or ratings come from NSQF/NCVET or any official source.
+
 export const qualificationPacks = [
   {
     id: "synthetic-masonry-helper-v1",
     title: "Masonry Helper — illustrative demo pack",
     sector: "Construction",
-    nsqfLevel: "Illustrative level 3",
+    level: "Illustrative level 3",
     source: "Synthetic fixture authored for this prototype",
-    version: "Demo v1.0 · 2026-12-29",
-    verified: false,
+    version: "Demo v1.0",
+    effectiveDate: "2026-12-29",
+    reviewStatus: "illustrative",
+    builtIn: true,
     description: "Practice criteria for a demo masonry-helper assessment. These are not official NSQF criteria.",
     keywords: ["masonry", "brick", "mortar", "plaster", "construction", "wall", "trowel", "laying"],
     units: [
@@ -48,12 +54,14 @@ export const qualificationPacks = [
     id: "synthetic-kitchen-helper-v1",
     title: "Kitchen Helper — illustrative demo pack",
     sector: "Hospitality",
-    nsqfLevel: "Illustrative level 2",
+    level: "Illustrative level 2",
     source: "Synthetic fixture authored for this prototype",
-    version: "Demo v1.0 · 2026-12-29",
-    verified: false,
+    version: "Demo v1.0",
+    effectiveDate: "2026-12-29",
+    reviewStatus: "illustrative",
+    builtIn: true,
     description: "Practice criteria for a demo kitchen-helper assessment. These are not official NSQF criteria.",
-    keywords: ["kitchen", "food", "cooking", "vegetable", "hygiene", "knife", "prep", "meal"],
+    keywords: ["kitchen", "food", "cooking", "vegetable", "hygiene", "knife", "prep", "meal", "preparation", "chopping"],
     units: [
       {
         id: "kitchen-safety",
@@ -91,45 +99,38 @@ export const qualificationPacks = [
   }
 ];
 
+// Generic rating anchors shown beside every criterion while scoring.
 export const ratingScale = [
-  { value: "0", label: "0 · Not yet demonstrated" },
-  { value: "1", label: "1 · Needs support" },
-  { value: "2", label: "2 · Demonstrated with prompts" },
-  { value: "3", label: "3 · Demonstrated independently" },
-  { value: "not_observed", label: "Not observed" },
-  { value: "not_applicable", label: "Not applicable" }
+  { value: "0", short: "0", label: "0 · Not yet demonstrated", anchor: "Did not perform the task, or performed it unsafely, during the observation." },
+  { value: "1", short: "1", label: "1 · Needs support", anchor: "Attempted the task but needed step-by-step help or correction to finish." },
+  { value: "2", short: "2", label: "2 · Demonstrated with prompts", anchor: "Completed the task correctly with occasional reminders or prompts." },
+  { value: "3", short: "3", label: "3 · Demonstrated independently", anchor: "Completed the task correctly and safely without prompts." },
+  { value: "not_observed", short: "NO", label: "Not observed", anchor: "The task was not seen. This is not a failing score." },
+  { value: "not_applicable", short: "N/A", label: "Not applicable", anchor: "The criterion does not apply to this worker's context." }
 ];
 
+export const agreementSampleMeta = {
+  synthetic: true,
+  label: "Fabricated example ratings",
+  description: "Eight invented paired ratings used only to demonstrate how an agreement statistic is reported. Not collected from real assessors."
+};
+
 export const agreementSample = [
-  { criterion: "Sample 1", assessorA: 0, assessorB: 0 },
-  { criterion: "Sample 2", assessorA: 1, assessorB: 1 },
-  { criterion: "Sample 3", assessorA: 2, assessorB: 2 },
-  { criterion: "Sample 4", assessorA: 3, assessorB: 3 },
-  { criterion: "Sample 5", assessorA: 1, assessorB: 2 },
-  { criterion: "Sample 6", assessorA: 2, assessorB: 1 },
-  { criterion: "Sample 7", assessorA: 3, assessorB: 2 },
-  { criterion: "Sample 8", assessorA: 0, assessorB: 1 }
+  { criterion: "S-01", assessorA: 0, assessorB: 0 },
+  { criterion: "S-02", assessorA: 1, assessorB: 1 },
+  { criterion: "S-03", assessorA: 2, assessorB: 2 },
+  { criterion: "S-04", assessorA: 3, assessorB: 3 },
+  { criterion: "S-05", assessorA: 1, assessorB: 2 },
+  { criterion: "S-06", assessorA: 2, assessorB: 1 },
+  { criterion: "S-07", assessorA: 3, assessorB: 2 },
+  { criterion: "S-08", assessorA: 0, assessorB: 1 }
 ];
 
 export const consistencyScenarios = [
-  {
-    id: "prepare-area",
-    title: "Prepare a work area",
-    description: "In a practice task, the worker clears the walkway and points out an uneven surface before beginning."
-  },
-  {
-    id: "select-tools",
-    title: "Select tools",
-    description: "The worker chooses a suitable hand tool and checks that the materials are ready to use."
-  },
-  {
-    id: "handle-material",
-    title: "Handle materials",
-    description: "The worker prepares a small amount of practice material and handles it carefully."
-  },
-  {
-    id: "check-alignment",
-    title: "Check alignment",
-    description: "The worker places a short row of practice blocks and checks whether the row is straight."
-  }
+  { id: "prepare-area", title: "Prepare a work area", description: "In a practice task, the worker clears the walkway and points out an uneven surface before beginning." },
+  { id: "select-tools", title: "Select tools", description: "The worker chooses a suitable hand tool and checks that the materials are ready to use." },
+  { id: "handle-material", title: "Handle materials", description: "The worker prepares a small amount of practice material and handles it carefully." },
+  { id: "check-alignment", title: "Check alignment", description: "The worker places a short row of practice blocks and checks whether the row is straight." },
+  { id: "clean-up", title: "Clean up", description: "After the task the worker returns tools but leaves some material on the floor until reminded." },
+  { id: "hazard-report", title: "Report a hazard", description: "The worker notices a loose plank, stops, and asks the supervisor before continuing." }
 ];
